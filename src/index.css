@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Young Serif", Georgia, serif;
+  --font-sans: "Figtree", system-ui, -apple-system, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper-cream: #faf6ec;
+  --color-paper-border: #e4dfd2;
+  --color-paper-sky: #d6e4ff;
+  --color-paper-grid: #e3e8f4;
+  --color-ink-navy: #17213f;
+  --color-ink-deep: #121a33;
+  --color-ink-card: #1c2647;
+  --color-ink-muted: #4a5372;
+  --color-ink-light-muted: #a8b0c8;
+  --color-cobalt: #2d55d1;
+  --color-cobalt-dark: #1f3fa6;
+  --color-highlighter: #ffe45c;
+  --color-sticky-yellow: #fff3b0;
+  --color-sticky-coral: #f3b6ae;
+  --color-sticky-mint: #cfe7d6;
+  --color-red-pen: #c43a28;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Figtree", system-ui, -apple-system, sans-serif;
+    background-color: #faf6ec;
+    color: #17213f;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Exercise-book ruled horizontal paper lines */
+.paper-ruled {
+  background-color: #faf6ec;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    #d6e4ff 35px,
+    #d6e4ff 36px
+  );
+}
+
+/* Exercise-book ruled lines on dark navy */
+.paper-ruled-dark {
+  background-color: #17213f;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    rgba(250, 246, 236, 0.08) 35px,
+    rgba(250, 246, 236, 0.08) 36px
+  );
+}
+
+/* Graph / square grid notebook surface */
+.paper-graph {
+  background-color: #faf6ec;
+  background-image:
+    linear-gradient(to right, rgba(214, 228, 255, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 228, 255, 0.45) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Tactile Flashcard hard ink shadows */
+.shadow-ink-sm {
+  box-shadow: 0px 3px 0px 0px #17213f;
+}
+
+.shadow-ink-md {
+  box-shadow: 0px 6px 0px 0px #17213f;
+}
+
+.shadow-polaroid {
+  box-shadow: 0 18px 40px -24px rgba(23, 33, 63, 0.35);
+}
+
+/* Marquee animation for Karachi areas ticker */
+@keyframes ticker-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 34s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-ticker {
+    animation: none;
+  }
+}

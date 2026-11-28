@@ -1,0 +1,6 @@
+{
+  "name": "Expert Tutors Karachi — Home & Online Tuition",
+  "description": "Personalized one-to-one home tuition across Karachi and structured online tuition for O Level, A Level, IGCSE, GCSE, Matric, Intermediate, and University students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
